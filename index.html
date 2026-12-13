@@ -867,28 +867,76 @@
         openEl.href = isAndroid ? buildIntentUrl(installUrl) : customSchemeUrl;
       }
 
-      function fetchLatestApk() {
-        return fetch("https://api.github.com/repos/Officialpotatoxsudo/classsync-releases/releases/latest", {
-          headers: { Accept: "application/vnd.github+json" }
-        })
+      // Always show the CURRENT latest version: try the GitHub API fresh
+      // (no-store + cache-buster), fall back to jsDelivr's tag listing
+      // (not subject to API rate limits — school NATs share one IP), and
+      // only then leave the generic releases-page link. The download
+      // button version + footer meta update from ANY source that knows
+      // the tag, even if no APK asset URL is available.
+      // Asset naming is deterministic (release.sh): ClassSync-<tag>-release.apk.
+      var RELEASES_REPO = "Officialpotatoxsudo/classsync-releases";
+
+      function setLatestVersion(tag, apkUrl) {
+        if (apkUrl) {
+          installUrl = apkUrl;
+          installEl.href = installUrl;
+        }
+        installEl.textContent = "Download APK" + (tag ? " · " + tag : "");
+        if (releaseMetaEl && tag) {
+          releaseMetaEl.textContent = "ClassSync · Android · Latest " + tag;
+        }
+      }
+
+      function apkUrlForTag(tag) {
+        return "https://github.com/" + RELEASES_REPO + "/releases/download/" +
+          encodeURIComponent(tag) + "/ClassSync-" + encodeURIComponent(tag) + "-release.apk";
+      }
+
+      function fetchLatestViaJsDelivr() {
+        return fetch("https://data.jsdelivr.com/v1/packages/gh/" + RELEASES_REPO, { cache: "no-store" })
           .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (rel) {
-            if (!rel || !Array.isArray(rel.assets)) return null;
-            var apk = rel.assets.find(function (a) {
-              return typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk");
-            });
-            if (apk && apk.browser_download_url) {
-              installUrl = apk.browser_download_url;
-              installEl.href = installUrl;
-              var ver = rel.tag_name ? " · " + rel.tag_name : "";
-              installEl.textContent = "Download APK" + ver;
-              if (releaseMetaEl && rel.tag_name) {
-                releaseMetaEl.textContent = "ClassSync · Android · Latest " + rel.tag_name;
-              }
+          .then(function (data) {
+            var versions = (data && Array.isArray(data.versions)) ? data.versions : [];
+            // jsDelivr strips the leading "v" from tags ("0.4.0"); real
+            // release tags carry it ("v0.4.0") — normalize back for display
+            // and download URLs.
+            var tags = versions
+              .map(function (v) { return v && v.version; })
+              .filter(function (v) { return typeof v === "string" && /^v?\d+\.\d+\.\d+$/.test(v); })
+              .map(function (v) { return v.charAt(0) === "v" ? v : "v" + v; })
+              .sort(function (a, b) {
+                var pa = a.slice(1).split("."), pb = b.slice(1).split(".");
+                for (var i = 0; i < 3; i++) {
+                  var d = parseInt(pb[i], 10) - parseInt(pa[i], 10);
+                  if (d !== 0) return d;
+                }
+                return 0;
+              });
+            if (tags.length > 0) {
+              setLatestVersion(tags[0], apkUrlForTag(tags[0]));
             }
             return installUrl;
           })
           .catch(function () { return installUrl; });
+      }
+
+      function fetchLatestApk() {
+        var apiUrl = "https://api.github.com/repos/" + RELEASES_REPO +
+          "/releases/latest?_=" + Date.now();
+        return fetch(apiUrl, {
+          headers: { Accept: "application/vnd.github+json" },
+          cache: "no-store"
+        })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (rel) {
+            if (!rel || !rel.tag_name) return fetchLatestViaJsDelivr();
+            var apk = (Array.isArray(rel.assets) ? rel.assets : []).find(function (a) {
+              return typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk");
+            });
+            setLatestVersion(rel.tag_name, apk && apk.browser_download_url ? apk.browser_download_url : apkUrlForTag(rel.tag_name));
+            return installUrl;
+          })
+          .catch(function () { return fetchLatestViaJsDelivr(); });
       }
 
       var left = false;
