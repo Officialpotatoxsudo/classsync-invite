@@ -7,6 +7,9 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <title>ClassSync · Join your class</title>
+<meta name="description" content="Open this invite in ClassSync to join your class space — routine, photos, notes and lab reports together.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111114'/%3E%3Cpath d='M32 14 10 25l22 11 20-10v11h4V25L32 14z' fill='%23ffffff'/%3E%3Cpath d='M20 33.5V44c0 4 5.4 7 12 7s12-3 12-7V33.5L32 39.5 20 33.5z' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="og.png">
 <meta property="og:title" content="Join your class · ClassSync">
 <meta property="og:description" content="Open the invite in ClassSync, or download the latest Android APK if it is not installed yet.">
 <meta property="og:type" content="website">
@@ -103,35 +106,45 @@
     backdrop-filter: blur(20px) saturate(140%);
     -webkit-backdrop-filter: blur(20px) saturate(140%);
     text-align: center;
+    animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 5px 11px 5px 6px;
+    gap: 10px;
+    padding: 6px 14px 6px 6px;
     border-radius: 999px;
     background: var(--surface-2);
     border: 1px solid var(--surface-2-border);
-    margin-bottom: 18px;
+    margin-bottom: 20px;
   }
 
   .brand-mark {
-    width: 20px;
-    height: 20px;
-    border-radius: 6px;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
     display: grid;
     place-items: center;
     background: var(--btn-primary-bg);
     color: var(--btn-primary-fg);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    flex-shrink: 0;
+  }
+
+  .brand-texts {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 7px;
   }
 
   .brand-name {
-    font-size: 12.5px;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: 650;
     letter-spacing: -0.01em;
     color: var(--text);
   }
@@ -141,14 +154,41 @@
     height: 3px;
     border-radius: 50%;
     background: var(--subtle);
+    align-self: center;
   }
 
   .brand-tag {
-    font-size: 11px;
-    font-weight: 500;
+    font-size: 10.5px;
+    font-weight: 600;
     color: var(--muted);
-    letter-spacing: 0.04em;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
+  }
+
+  .chips {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .chips span {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--surface-2-border);
+    font-size: 11px;
+    font-weight: 550;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  .code-row:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
   }
 
   h1 {
@@ -201,6 +241,42 @@
     white-space: nowrap;
   }
 
+  /* Segmented invite-code boxes (rendered by JS into #codeSlots). */
+  .code-slots {
+    display: flex;
+    gap: 4px;
+    user-select: all;
+    min-width: 0;
+  }
+
+  .code-slot {
+    width: 27px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    animation: rise-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i, 0) * 45ms);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
   .copy-btn {
     flex-shrink: 0;
     display: inline-flex;
@@ -245,6 +321,13 @@
 
   .btn:active { transform: scale(0.985); }
 
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  .btn svg { flex-shrink: 0; }
+
   .btn-primary {
     background: var(--btn-primary-bg);
     color: var(--btn-primary-fg);
@@ -260,10 +343,36 @@
 
   .status {
     margin-top: 16px;
-    min-height: 18px;
     font-size: 12.5px;
     line-height: 1.45;
     color: var(--muted);
+  }
+
+  .status:empty { display: none; }
+
+  .status:not(:empty) {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--surface-2-border);
+  }
+
+  .status:not(:empty)::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ok);
+    flex-shrink: 0;
+    animation: status-pulse 1.6s ease-in-out infinite;
+  }
+
+  @keyframes status-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
   }
 
   .scroll-cue {
@@ -340,7 +449,33 @@
     border: 1px solid var(--card-border);
     backdrop-filter: blur(16px) saturate(135%);
     -webkit-backdrop-filter: blur(16px) saturate(135%);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
   }
+
+  .feature:hover {
+    transform: translateY(-2px);
+    border-color: var(--btn-secondary-border);
+  }
+
+  .feature-icon {
+    width: 34px;
+    height: 34px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: var(--surface-2);
+    border: 1px solid var(--surface-2-border);
+    color: var(--text);
+  }
+
+  .about-footer a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--surface-2-border);
+  }
+
+  .about-footer a:hover { color: var(--text); }
 
   .feature-title {
     margin: 0 0 5px;
@@ -364,8 +499,9 @@
     color: var(--subtle);
   }
 
-  /* Scroll-triggered fade + rise */
-  .reveal {
+  /* Scroll-triggered fade + rise. Hidden state applies only under
+     html.js (set by the reveal script) so no-JS still shows content. */
+  html.js .reveal {
     opacity: 0;
     transform: translateY(18px);
     transition:
@@ -375,18 +511,22 @@
     will-change: opacity, transform;
   }
 
-  .reveal.is-visible {
+  html.js .reveal.is-visible {
     opacity: 1;
     transform: translateY(0);
   }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .reveal {
+    html.js .reveal {
       opacity: 1;
       transform: none;
       transition: none;
     }
+    .card, .code-slot { animation: none; }
+    .status:not(:empty)::before { animation: none; }
+    .feature { transition: none; }
+    .feature:hover { transform: none; }
   }
 </style>
 </head>
@@ -396,17 +536,34 @@
   <section class="hero">
     <main class="card">
       <div class="brand" aria-hidden="true">
-        <span class="brand-mark">C</span>
-        <span class="brand-name">ClassSync</span>
-        <span class="brand-dot"></span>
-        <span class="brand-tag" id="brandTag">Invite</span>
+        <span class="brand-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4 2.5 9 12 14l9.5-5L12 4z"></path>
+            <path d="M6.5 11.3V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.7L12 14l-5.5-2.7z"></path>
+            <path d="M21.5 9v5"></path>
+          </svg>
+        </span>
+        <span class="brand-texts">
+          <span class="brand-name">ClassSync</span>
+          <span class="brand-dot"></span>
+          <span class="brand-tag" id="brandTag">Invite</span>
+        </span>
       </div>
 
       <h1 id="title">Join your class</h1>
       <p class="subtitle" id="subtitle">Open in ClassSync to join this class space.</p>
 
-      <div class="code-row" id="codeRow">
-        <span class="code-value" id="code">—</span>
+      <div class="chips" aria-hidden="true">
+        <span>Routine</span>
+        <span>Gallery</span>
+        <span>Lab reports</span>
+        <span>Lectures</span>
+        <span>AI notes</span>
+      </div>
+
+      <div class="code-row" id="codeRow" tabindex="0" role="button" aria-label="Copy invite code">
+        <span class="code-value sr-only" id="code">—</span>
+        <span class="code-slots" id="codeSlots" aria-hidden="true"></span>
         <button class="copy-btn" id="copy" type="button" aria-label="Copy invite code">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="9" y="9" width="13" height="13" rx="2"></rect>
@@ -417,7 +574,12 @@
       </div>
 
       <div class="actions" id="actions">
-        <a class="btn btn-primary" href="#" id="open">Open ClassSync</a>
+        <a class="btn btn-primary" href="#" id="open">Open ClassSync
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7"></path>
+            <path d="M8 7h9v9"></path>
+          </svg>
+        </a>
         <a class="btn btn-secondary" href="https://github.com/Officialpotatoxsudo/classsync-releases/releases/latest" id="install">Download APK</a>
       </div>
 
@@ -442,27 +604,63 @@
 
     <div class="feature-list">
       <article class="feature reveal" style="--d: 60ms">
+        <span class="feature-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+            <path d="M3 10h18"></path>
+            <path d="M8 3v4"></path>
+            <path d="M16 3v4"></path>
+          </svg>
+        </span>
         <h2 class="feature-title">Weekly routine &amp; live widget</h2>
         <p class="feature-desc">Your section timetable ships ready to use with live class progress, teacher contacts, and a home-screen countdown widget.</p>
       </article>
 
       <article class="feature reveal" style="--d: 120ms">
+        <span class="feature-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <circle cx="9" cy="10" r="1.6"></circle>
+            <path d="M3 17l6-6 4 4 3-3 5 5"></path>
+          </svg>
+        </span>
         <h2 class="feature-title">Auto-tagged shared gallery</h2>
         <p class="feature-desc">Snap whiteboard photos or quick notes during class and they file automatically under the active subject, cached offline.</p>
       </article>
 
       <article class="feature reveal" style="--d: 180ms">
+        <span class="feature-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 3h7l4 4v14H7z"></path>
+            <path d="M14 3v4h4"></path>
+            <path d="M10 13h5"></path>
+            <path d="M10 17h5"></path>
+          </svg>
+        </span>
         <h2 class="feature-title">Lab report builder &amp; PDF export</h2>
         <p class="feature-desc">Draft report sections with AI from your notes and captions, attach class photos, and export clean PDFs on-device.</p>
       </article>
 
       <article class="feature reveal" style="--d: 240ms">
+        <span class="feature-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.5 6l1.5 1.5L8 4.5"></path>
+            <path d="M10 6h10"></path>
+            <path d="M3.5 12l1.5 1.5L8 10.5"></path>
+            <path d="M10 12h10"></path>
+            <path d="M3.5 18l1.5 1.5L8 16.5"></path>
+            <path d="M10 18h10"></path>
+          </svg>
+        </span>
         <h2 class="feature-title">Assignments &amp; solo mode</h2>
         <p class="feature-desc">Track deadlines by subject and start right away with “Continue without a class” before classmates even join.</p>
       </article>
     </div>
 
-    <p class="about-footer reveal" style="--d: 280ms">ClassSync · Android</p>
+    <p class="about-footer reveal" style="--d: 280ms">
+      <span id="releaseMeta">ClassSync · Android</span> ·
+      <a href="https://github.com/Officialpotatoxsudo/classsync-releases/releases/latest">All releases</a>
+    </p>
   </section>
 
   <script>
@@ -537,7 +735,10 @@
         return Math.min(1, Math.max(0, smooth * centerMask));
       }
 
+      var heroVisible = true;
+
       function render(now) {
+        if (!heroVisible) return;
         var t = reducedMotion ? 1.8 : ((now - startTime) * 0.001) + 1.2;
         pan += (targetPan - pan) * 0.05;
 
@@ -588,6 +789,19 @@
         });
       }
 
+      // Pause the (full-screen, per-frame) canvas while the hero is
+      // scrolled past — pure battery saving, no visual change.
+      if ("IntersectionObserver" in window) {
+        var heroEl = document.querySelector(".hero");
+        if (heroEl) {
+          new IntersectionObserver(function (entries) {
+            heroVisible = entries[0].isIntersecting;
+            if (heroVisible) start();
+            else cancelAnimationFrame(rafId);
+          }, { threshold: 0.02 }).observe(heroEl);
+        }
+      }
+
       resize();
       start();
     })();
@@ -596,6 +810,7 @@
   <script>
     // Smooth scroll fade-in reveal for the About section.
     (function () {
+      document.documentElement.classList.add("js");
       var items = document.querySelectorAll(".reveal");
       if (!items.length) return;
       if (!("IntersectionObserver" in window)) {
@@ -632,6 +847,7 @@
       var statusEl = document.getElementById("status");
       var titleEl = document.getElementById("title");
       var subtitleEl = document.getElementById("subtitle");
+      var releaseMetaEl = document.getElementById("releaseMeta");
 
       var releasePageUrl = "https://github.com/Officialpotatoxsudo/classsync-releases/releases/latest";
       var installUrl = releasePageUrl;
@@ -666,6 +882,9 @@
               installEl.href = installUrl;
               var ver = rel.tag_name ? " · " + rel.tag_name : "";
               installEl.textContent = "Download APK" + ver;
+              if (releaseMetaEl && rel.tag_name) {
+                releaseMetaEl.textContent = "ClassSync · Android · Latest " + rel.tag_name;
+              }
             }
             return installUrl;
           })
@@ -720,6 +939,17 @@
       }
 
       codeEl.textContent = code;
+      // Segmented boxes (decorative; #code above carries the accessible text).
+      var slotsEl = document.getElementById("codeSlots");
+      if (slotsEl) {
+        code.split("").forEach(function (ch, i) {
+          var slot = document.createElement("span");
+          slot.className = "code-slot";
+          slot.style.setProperty("--i", i);
+          slot.textContent = ch;
+          slotsEl.appendChild(slot);
+        });
+      }
       refreshLinks();
 
       Promise.race([
@@ -776,6 +1006,12 @@
         doCopy();
       });
       codeRowEl.addEventListener("click", doCopy);
+      codeRowEl.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          doCopy();
+        }
+      });
     })();
   </script>
 </body>
