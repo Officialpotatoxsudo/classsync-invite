@@ -24,10 +24,13 @@
   :root {
     color-scheme: dark light;
     --bg: #000000;
-    --surface: #0d0d0f;
-    --surface-pressed: #1c1c1e;
-    --line: #242426;
-    --line-strong: #3a3a3c;
+    --surface: rgba(13, 13, 15, 0.78);
+    --surface-solid: #0d0d0f;
+    --surface-2: rgba(255, 255, 255, 0.05);
+    --surface-pressed: rgba(255, 255, 255, 0.09);
+    --header-bg: rgba(0, 0, 0, 0.72);
+    --line: rgba(255, 255, 255, 0.10);
+    --line-strong: rgba(255, 255, 255, 0.18);
     --text: #ffffff;
     --text-muted: #8e8e93;
     --text-dim: #636366;
@@ -35,17 +38,23 @@
     --primary-fg: #000000;
     --primary-pressed: #e5e5ea;
     --ok: #30d158;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
     --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --scroll-p: 0;
   }
 
   @media (prefers-color-scheme: light) {
     :root {
       --bg: #ffffff;
-      --surface: #f7f7f9;
-      --surface-pressed: #efeff4;
-      --line: #e5e5ea;
-      --line-strong: #d1d1d6;
+      --surface: rgba(247, 247, 249, 0.82);
+      --surface-solid: #f7f7f9;
+      --surface-2: rgba(0, 0, 0, 0.04);
+      --surface-pressed: rgba(0, 0, 0, 0.075);
+      --header-bg: rgba(255, 255, 255, 0.78);
+      --line: rgba(0, 0, 0, 0.085);
+      --line-strong: rgba(0, 0, 0, 0.16);
       --text: #000000;
       --text-muted: #6e6e73;
       --text-dim: #8e8e93;
@@ -59,6 +68,7 @@
   * { box-sizing: border-box; }
 
   html {
+    scroll-behavior: smooth;
     background: var(--bg);
     -webkit-text-size-adjust: 100%;
   }
@@ -70,27 +80,50 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    padding-top: env(safe-area-inset-top);
-    padding-bottom: env(safe-area-inset-bottom);
+    overflow-x: hidden;
   }
 
-  .wrap {
+  /* Live generative ASCII backdrop (matches ClassSync's AsciiBackdrop) */
+  #ascii {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: calc(1 - var(--scroll-p) * 0.55);
+    will-change: opacity;
+  }
+
+  /* Sticky frosted top bar — hairline fades in smoothly once scrolled */
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    padding-top: env(safe-area-inset-top);
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.28s var(--ease-out), border-color 0.28s var(--ease-out), backdrop-filter 0.28s var(--ease-out);
+  }
+
+  .header.is-scrolled {
+    background: var(--header-bg);
+    border-bottom-color: var(--line);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+
+  .header-inner {
     width: 100%;
     max-width: 440px;
-    min-height: 100svh;
     margin: 0 auto;
-    padding: 20px 20px 28px;
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* Header row: icon + name + version */
-  .header {
+    padding: 14px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding-top: 4px;
   }
 
   .brand {
@@ -102,14 +135,19 @@
   }
 
   .brand-mark {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
     background: var(--primary-bg);
     color: var(--primary-fg);
     display: grid;
     place-items: center;
     flex-shrink: 0;
+    transition: transform 0.25s var(--ease-spring);
+  }
+
+  .brand:active .brand-mark {
+    transform: scale(0.92);
   }
 
   .brand-name {
@@ -120,26 +158,60 @@
 
   .version {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 500;
     color: var(--text-muted);
     white-space: nowrap;
   }
 
-  /* Primary mobile-first focal area */
-  .main {
-    flex: 1;
+  /* Page column */
+  .wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 0 20px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  /* First viewport: focused invite area */
+  .hero {
+    min-height: 100svh;
+    padding: calc(80px + env(safe-area-inset-top)) 0 64px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 40px 0 36px;
+    position: relative;
+  }
+
+  .hero-content {
+    transform: translate3d(0, calc(var(--scroll-p) * -22px), 0);
+    opacity: calc(1 - var(--scroll-p) * 0.45);
+    will-change: transform, opacity;
+  }
+
+  /* Entrance choreography */
+  .enter {
+    animation: enter-up 0.68s var(--ease-out) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  @keyframes enter-up {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
   }
 
   .kicker {
     margin: 0 0 8px;
     font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--text-muted);
   }
@@ -148,22 +220,32 @@
     margin: 0 0 10px;
     font-size: 32px;
     font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
+    line-height: 1.08;
+    letter-spacing: -0.032em;
     color: var(--text);
   }
 
   .subtitle {
     margin: 0;
     font-size: 15px;
-    line-height: 1.5;
+    line-height: 1.52;
     color: var(--text-muted);
-    max-width: 36ch;
+    max-width: 34ch;
   }
 
-  /* Invite code block */
+  /* Frosted action surface over ASCII */
+  .panel {
+    margin-top: 26px;
+    padding: 16px;
+    border-radius: 22px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(22px) saturate(145%);
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+  }
+
   .code-section {
-    margin-top: 28px;
+    margin-bottom: 14px;
   }
 
   .code-section[hidden] {
@@ -171,27 +253,27 @@
   }
 
   .code-caption {
-    margin: 0 0 8px;
-    font-size: 12px;
+    margin: 0 0 8px 2px;
+    font-size: 11.5px;
     font-weight: 500;
     color: var(--text-muted);
   }
 
   .code-row {
     width: 100%;
-    min-height: 60px;
-    padding: 10px 10px 10px 18px;
-    border-radius: 16px;
-    background: var(--surface);
+    min-height: 56px;
+    padding: 8px 8px 8px 16px;
+    border-radius: 14px;
+    background: var(--surface-2);
     border: 1px solid var(--line);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
+    transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), transform 0.16s var(--ease-spring);
   }
 
   .code-row:hover {
@@ -199,14 +281,15 @@
   }
 
   .code-row:active {
+    transform: scale(0.988);
     background: var(--surface-pressed);
   }
 
   .code-display {
     font-family: var(--font-mono);
-    font-size: clamp(19px, 5.4vw, 23px);
+    font-size: clamp(18px, 5vw, 22px);
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.13em;
     color: var(--text);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -214,13 +297,29 @@
     text-overflow: ellipsis;
   }
 
+  .code-display .ch {
+    display: inline-block;
+    animation: char-in 0.42s var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 32ms + 140ms);
+  }
+
+  .code-display .sp {
+    display: inline-block;
+    width: 0.45em;
+  }
+
+  @keyframes char-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
   .copy-btn {
     flex-shrink: 0;
-    height: 40px;
-    padding: 0 14px;
-    border-radius: 11px;
+    height: 38px;
+    padding: 0 13px;
+    border-radius: 10px;
     border: 1px solid var(--line);
-    background: var(--bg);
+    background: var(--surface-solid);
     color: var(--text);
     font-family: var(--font-sans);
     font-size: 13px;
@@ -230,11 +329,11 @@
     gap: 6px;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: background-color 0.12s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    transition: color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), transform 0.14s var(--ease-spring);
   }
 
   .copy-btn:active {
-    transform: scale(0.96);
+    transform: scale(0.95);
   }
 
   .copy-btn.copied {
@@ -242,9 +341,7 @@
     border-color: var(--ok);
   }
 
-  /* Thumb-zone actions */
   .actions {
-    margin-top: 24px;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -252,7 +349,7 @@
 
   .btn {
     width: 100%;
-    height: 52px;
+    height: 50px;
     padding: 0 20px;
     border-radius: 999px;
     display: inline-flex;
@@ -260,19 +357,20 @@
     justify-content: center;
     gap: 8px;
     text-decoration: none;
-    font-size: 15.5px;
+    font-size: 15px;
     font-weight: 600;
     letter-spacing: -0.01em;
     -webkit-tap-highlight-color: transparent;
-    transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+    transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.18s var(--ease-spring);
   }
 
   .btn:active {
-    transform: scale(0.985);
+    transform: scale(0.975);
   }
 
   .btn svg {
     flex-shrink: 0;
+    transition: transform 0.22s var(--ease-out);
   }
 
   .btn-primary {
@@ -284,8 +382,12 @@
     background: var(--primary-pressed);
   }
 
+  .btn-primary:hover svg {
+    transform: translate(1px, -1px);
+  }
+
   .btn-secondary {
-    background: var(--surface);
+    background: var(--surface-2);
     color: var(--text);
     border: 1px solid var(--line);
   }
@@ -295,51 +397,134 @@
     background: var(--surface-pressed);
   }
 
+  .btn-secondary:hover svg {
+    transform: translateY(1px);
+  }
+
   .status {
     margin: 14px 2px 0;
     min-height: 18px;
-    font-size: 13px;
+    font-size: 12.5px;
     line-height: 1.45;
     color: var(--text-muted);
     text-align: center;
+    transition: opacity 0.25s var(--ease-out);
   }
 
   .status:empty {
     display: none;
   }
 
-  /* Clean hairline-separated summary list (Settings style) */
-  .features {
-    margin-top: 8px;
-    border-top: 1px solid var(--line);
+  /* Subtle scroll cue anchored near bottom of first viewport */
+  .scroll-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s var(--ease-out), opacity 0.25s var(--ease-out);
+    opacity: calc(1 - var(--scroll-p) * 3);
+  }
+
+  .scroll-cue:hover {
+    color: var(--text);
+  }
+
+  .scroll-cue svg {
+    animation: nudge 2.6s var(--ease-out) infinite;
+  }
+
+  @keyframes nudge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(3px); }
+  }
+
+  /* Below-the-fold overview: frosted grouped hairline list */
+  .details {
+    padding: 20px 0 12px;
+    scroll-margin-top: 72px;
+  }
+
+  .section-label {
+    margin: 0 0 10px 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .list-card {
+    border-radius: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    overflow: hidden;
   }
 
   .feature-row {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 14px 0;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 15px 16px;
     border-bottom: 1px solid var(--line);
+    transition: background-color 0.2s var(--ease-out);
+  }
+
+  .feature-row:last-child {
+    border-bottom: 0;
+  }
+
+  .feature-row:hover {
+    background: var(--surface-2);
+  }
+
+  .feature-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .feature-body {
+    min-width: 0;
+    flex: 1;
   }
 
   .feature-title {
-    font-size: 14px;
+    margin: 0 0 2px;
+    font-size: 14.5px;
     font-weight: 600;
+    letter-spacing: -0.01em;
     color: var(--text);
-    white-space: nowrap;
   }
 
   .feature-desc {
+    margin: 0;
     font-size: 13.5px;
-    line-height: 1.4;
+    line-height: 1.45;
     color: var(--text-muted);
-    text-align: right;
   }
 
-  /* Footer */
+  /* Compact footer */
   .footer {
-    margin-top: 20px;
+    margin-top: 24px;
+    padding: 8px 4px 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -351,12 +536,27 @@
   .footer a {
     color: var(--text-muted);
     text-decoration: none;
+    transition: color 0.18s var(--ease-out);
   }
 
   .footer a:hover {
     color: var(--text);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  }
+
+  /* Smooth scroll-triggered reveals (safe with JS off) */
+  html.js .reveal {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition:
+      opacity 0.65s var(--ease-out),
+      transform 0.65s var(--ease-out);
+    transition-delay: var(--d, 0ms);
+    will-change: opacity, transform;
+  }
+
+  html.js .reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 
   .sr-only {
@@ -379,51 +579,60 @@
   }
 
   @media (min-width: 640px) {
+    .header-inner,
     .wrap {
-      padding: 36px 24px 36px;
+      max-width: 460px;
+      padding-left: 24px;
+      padding-right: 24px;
     }
 
     h1 {
       font-size: 36px;
     }
 
-    .main {
-      padding: 56px 0 48px;
+    .panel {
+      padding: 18px;
     }
   }
 
   @media (max-width: 360px) {
+    .header-inner,
     .wrap {
-      padding: 16px 16px 24px;
+      padding-left: 16px;
+      padding-right: 16px;
     }
 
     h1 {
       font-size: 28px;
     }
 
-    .feature-row {
-      flex-direction: column;
-      gap: 2px;
+    .panel {
+      padding: 13px;
     }
 
-    .feature-desc {
-      text-align: left;
+    .code-row {
+      padding: 7px 7px 7px 12px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .btn, .copy-btn, .code-row {
-      transition: none;
-    }
+    html { scroll-behavior: auto; }
+    .enter, .code-display .ch, .scroll-cue svg { animation: none !important; }
+    .hero-content { transform: none !important; opacity: 1 !important; }
+    #ascii { opacity: 1 !important; }
+    html.js .reveal { opacity: 1; transform: none; transition: none; }
+    .btn, .copy-btn, .code-row, .header, .feature-row { transition: none; }
   }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="header">
+  <canvas id="ascii" aria-hidden="true"></canvas>
+
+  <header class="header" id="header">
+    <div class="header-inner">
       <a class="brand" href="./" aria-label="ClassSync">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 4 2.5 9 12 14l9.5-5L12 4z"></path>
             <path d="M6.5 11.3V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.7L12 14l-5.5-2.7z"></path>
             <path d="M21.5 9v5"></path>
@@ -432,73 +641,338 @@
         <span class="brand-name">ClassSync</span>
       </a>
       <span class="version" id="navVersion">Android</span>
-    </header>
+    </div>
+  </header>
 
-    <main class="main">
-      <p class="kicker" id="brandTag">Invite</p>
-      <h1 id="title">Join your class</h1>
-      <p class="subtitle" id="subtitle">Open this link in ClassSync to join your group's routine, photos, notes, and lab reports.</p>
+  <div class="wrap">
+    <main class="hero">
+      <div class="hero-content">
+        <p class="kicker enter" style="--delay: 0ms" id="brandTag">Invite</p>
+        <h1 class="enter" style="--delay: 45ms" id="title">Join your class</h1>
+        <p class="subtitle enter" style="--delay: 90ms" id="subtitle">Open this link in ClassSync to join your group's routine, photos, notes, and lab reports.</p>
 
-      <section class="code-section" id="codeSection" aria-label="Invite code">
-        <p class="code-caption">Invite code</p>
-        <div class="code-row" id="codeRow" tabindex="0" role="button" aria-label="Copy invite code">
-          <span class="sr-only" id="code">—</span>
-          <span class="code-display" id="codeDisplay" aria-hidden="true">—</span>
-          <button class="copy-btn" id="copy" type="button" aria-label="Copy invite code">
-            <svg id="copyIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-            <span id="copyLabel">Copy</span>
-          </button>
+        <div class="panel enter" style="--delay: 140ms">
+          <section class="code-section" id="codeSection" aria-label="Invite code">
+            <p class="code-caption">Invite code</p>
+            <div class="code-row" id="codeRow" tabindex="0" role="button" aria-label="Copy invite code">
+              <span class="sr-only" id="code">—</span>
+              <span class="code-display" id="codeDisplay" aria-hidden="true">—</span>
+              <button class="copy-btn" id="copy" type="button" aria-label="Copy invite code">
+                <svg id="copyIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="copyLabel">Copy</span>
+              </button>
+            </div>
+          </section>
+
+          <div class="actions" id="actions">
+            <a class="btn btn-primary" href="#" id="open">
+              <span id="openLabel">Open ClassSync</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/Officialpotatoxsudo/classsync-releases/releases/latest" id="install">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v11"></path>
+                <path d="m7 10 5 5 5-5"></path>
+                <path d="M5 20h14"></path>
+              </svg>
+              <span id="installLabel">Download APK</span>
+            </a>
+          </div>
         </div>
-      </section>
 
-      <div class="actions" id="actions">
-        <a class="btn btn-primary" href="#" id="open">
-          <span id="openLabel">Open ClassSync</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 17 17 7"></path>
-            <path d="M8 7h9v9"></path>
-          </svg>
-        </a>
-        <a class="btn btn-secondary" href="https://github.com/Officialpotatoxsudo/classsync-releases/releases/latest" id="install">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 4v11"></path>
-            <path d="m7 10 5 5 5-5"></path>
-            <path d="M5 20h14"></path>
-          </svg>
-          <span id="installLabel">Download APK</span>
-        </a>
+        <p class="status enter" style="--delay: 200ms" id="status" role="status" aria-live="polite"></p>
       </div>
 
-      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <a class="scroll-cue" href="#about" aria-label="Scroll to see what's inside">
+        <span>Inside</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14"></path>
+          <path d="m18 13-6 6-6-6"></path>
+        </svg>
+      </a>
     </main>
 
-    <section class="features" aria-label="Included in ClassSync">
-      <div class="feature-row">
-        <span class="feature-title">Routine</span>
-        <span class="feature-desc">Weekly schedule and home widget</span>
-      </div>
-      <div class="feature-row">
-        <span class="feature-title">Gallery</span>
-        <span class="feature-desc">Auto-tagged photos, offline cache</span>
-      </div>
-      <div class="feature-row">
-        <span class="feature-title">Lab reports</span>
-        <span class="feature-desc">Draft with notes, export PDF</span>
-      </div>
-      <div class="feature-row">
-        <span class="feature-title">Lectures</span>
-        <span class="feature-desc">Audio capture and AI notes</span>
-      </div>
-    </section>
+    <section class="details" id="about" aria-label="Included in ClassSync">
+      <p class="section-label reveal">What's inside</p>
+      <div class="list-card reveal" style="--d: 50ms">
+        <div class="feature-row">
+          <span class="feature-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+              <path d="M3 10h18"></path>
+              <path d="M8 3v4"></path>
+              <path d="M16 3v4"></path>
+            </svg>
+          </span>
+          <div class="feature-body">
+            <p class="feature-title">Weekly routine &amp; widget</p>
+            <p class="feature-desc">Your section schedule with live class progress and a home-screen countdown.</p>
+          </div>
+        </div>
 
-    <footer class="footer">
-      <span id="releaseMeta">ClassSync · Android</span>
-      <a href="https://github.com/Officialpotatoxsudo/classsync-releases/releases/latest">All releases</a>
-    </footer>
+        <div class="feature-row">
+          <span class="feature-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <circle cx="9" cy="10" r="1.5"></circle>
+              <path d="M3 17l6-6 4 4 3-3 5 5"></path>
+            </svg>
+          </span>
+          <div class="feature-body">
+            <p class="feature-title">Auto-tagged gallery</p>
+            <p class="feature-desc">Whiteboard photos and notes file under the active class, cached offline.</p>
+          </div>
+        </div>
+
+        <div class="feature-row">
+          <span class="feature-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 3h7l4 4v14H7z"></path>
+              <path d="M14 3v4h4"></path>
+              <path d="M10 13h5"></path>
+              <path d="M10 17h5"></path>
+            </svg>
+          </span>
+          <div class="feature-body">
+            <p class="feature-title">Lab reports &amp; PDF export</p>
+            <p class="feature-desc">Draft from notes, attach class photos, and export clean PDFs on device.</p>
+          </div>
+        </div>
+
+        <div class="feature-row">
+          <span class="feature-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"></path>
+              <path d="M19 10v1a7 7 0 0 1-14 0v-1"></path>
+              <path d="M12 18v4"></path>
+            </svg>
+          </span>
+          <div class="feature-body">
+            <p class="feature-title">Lectures &amp; AI notes</p>
+            <p class="feature-desc">Record classes in the background and extract structured study notes.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer reveal" style="--d: 100ms">
+        <span id="releaseMeta">ClassSync · Android</span>
+        <a href="https://github.com/Officialpotatoxsudo/classsync-releases/releases/latest">All releases</a>
+      </footer>
+    </section>
   </div>
+
+  <script>
+    // Generative ASCII aurora + ripple backdrop matching ClassSync's AsciiBackdrop.
+    (function () {
+      var canvas = document.getElementById("ascii");
+      if (!canvas || !canvas.getContext) return;
+      var ctx = canvas.getContext("2d");
+      var RAMP = " .·:~=+*#%@";
+      var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var lightScheme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)");
+
+      var width = 0, height = 0, cols = 0, rows = 0, cellW = 14, cellH = 20, xOff = 0, yOff = 0;
+      var pan = 0, targetPan = 0;
+      var ripples = [];
+      var rafId = 0;
+      var active = true;
+      var startTime = performance.now();
+
+      function isLight() {
+        return !!(lightScheme && lightScheme.matches);
+      }
+
+      function resize() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.max(1, Math.floor(width * dpr));
+        canvas.height = Math.max(1, Math.floor(height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        var fontSize = width < 480 ? 12 : 13;
+        ctx.font = "500 " + fontSize + "px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+        ctx.textBaseline = "top";
+        var measured = ctx.measureText("@").width || 8;
+        cellW = Math.max(12, measured * 1.65);
+        cellH = Math.max(18, fontSize * 1.58);
+        cols = Math.max(1, Math.floor(width / cellW));
+        rows = Math.max(1, Math.floor(height / cellH));
+        xOff = (width - cols * cellW) * 0.5;
+        yOff = (height - rows * cellH) * 0.5;
+      }
+
+      function sample(col, row, t) {
+        var x = col + pan * 6.5;
+        var y = row;
+        var warpX = x + 2.1 * Math.sin(y * 0.22 + t * 0.52);
+        var warpY = y + 1.8 * Math.cos(x * 0.19 - t * 0.42);
+        var ribbonA = Math.sin(warpX * 0.20 + warpY * 0.11 - t * 0.74);
+        var ribbonB = Math.cos(warpX * 0.13 - warpY * 0.24 + t * 0.56);
+        var aurora = (ribbonA * 0.58 + ribbonB * 0.42 + 1) * 0.5;
+
+        var crestX = 0.5 * cols;
+        var crestY = 0.22 * rows;
+        var dx = col - crestX;
+        var dy = (row - crestY) * 1.42;
+        var dist = Math.hypot(dx, dy);
+        var ripple = (Math.cos(dist * 0.44 - t * 1.42) * 0.5 + 0.5) * Math.exp(-dist * 0.055);
+
+        // Subtle tap/click ripples
+        var touchBoost = 0;
+        for (var i = 0; i < ripples.length; i++) {
+          var rp = ripples[i];
+          var age = t - rp.t;
+          if (age < 0 || age > 2.6) continue;
+          var rdx = col - rp.c;
+          var rdy = (row - rp.r) * 1.4;
+          var rdist = Math.hypot(rdx, rdy);
+          var wave = rdist - age * 11;
+          touchBoost += Math.exp(-wave * wave * 0.18) * (1 - age / 2.6) * 0.55;
+        }
+
+        var lane = (col * 37 + 13) % 17;
+        var glint = 0;
+        if (lane < 3) {
+          var phase = row * 0.46 + t * (1.28 + lane * 0.42) + col * 0.9;
+          glint = Math.pow(Math.sin(phase) * 0.5 + 0.5, 6) * 0.24;
+        }
+
+        var combined = Math.min(1, Math.max(0, aurora * 0.54 + ripple * 0.44 + glint + touchBoost));
+        var smooth = combined * combined * (3 - 2 * combined);
+
+        // Keep the central invite area calm so text reads cleanly
+        var nx = (col / cols - 0.5) / 0.36;
+        var ny = (row / rows - 0.48) / 0.30;
+        var centerMask = 1 - 0.64 * Math.exp(-(nx * nx + ny * ny));
+
+        return Math.min(1, Math.max(0, smooth * centerMask));
+      }
+
+      function render(now) {
+        if (!active) return;
+        var t = reducedMotion ? 1.8 : ((now - startTime) * 0.001) + 1.2;
+        pan += (targetPan - pan) * 0.05;
+        if (ripples.length) {
+          ripples = ripples.filter(function (rp) { return t - rp.t <= 2.6; });
+        }
+
+        ctx.clearRect(0, 0, width, height);
+        var light = isLight();
+        var ink = light ? "17,17,20" : "245,245,247";
+        var minA = light ? 0.024 : 0.036;
+        var maxA = light ? 0.20 : 0.34;
+
+        for (var r = 0; r < rows; r++) {
+          var y = yOff + r * cellH;
+          for (var c = 0; c < cols; c++) {
+            var intensity = sample(c, r, t);
+            var idx = Math.round(intensity * (RAMP.length - 1));
+            if (idx <= 0) continue;
+            var alpha = minA + (maxA - minA) * intensity;
+            ctx.fillStyle = "rgba(" + ink + "," + alpha.toFixed(3) + ")";
+            ctx.fillText(RAMP.charAt(idx), xOff + c * cellW, y);
+          }
+        }
+
+        if (!reducedMotion && !document.hidden) {
+          rafId = requestAnimationFrame(render);
+        }
+      }
+
+      function start() {
+        cancelAnimationFrame(rafId);
+        render(performance.now());
+      }
+
+      window.addEventListener("resize", function () {
+        resize();
+        if (reducedMotion) render(performance.now());
+      }, { passive: true });
+
+      window.addEventListener("pointermove", function (e) {
+        if (width > 0) targetPan = (e.clientX / width - 0.5) * 1.3;
+      }, { passive: true });
+
+      window.addEventListener("pointerdown", function (e) {
+        if (reducedMotion || !cellW || !cellH) return;
+        var t = ((performance.now() - startTime) * 0.001) + 1.2;
+        ripples.push({
+          c: (e.clientX - xOff) / cellW,
+          r: (e.clientY - yOff) / cellH,
+          t: t
+        });
+        if (ripples.length > 4) ripples.shift();
+      }, { passive: true });
+
+      document.addEventListener("visibilitychange", function () {
+        active = !document.hidden;
+        if (active && !reducedMotion) start();
+        else cancelAnimationFrame(rafId);
+      });
+
+      if (lightScheme && lightScheme.addEventListener) {
+        lightScheme.addEventListener("change", function () {
+          if (reducedMotion) render(performance.now());
+        });
+      }
+
+      resize();
+      start();
+    })();
+  </script>
+
+  <script>
+    // Smooth scroll-linked parallax + sticky header frost + section reveals.
+    (function () {
+      document.documentElement.classList.add("js");
+      var root = document.documentElement;
+      var header = document.getElementById("header");
+      var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var ticking = false;
+
+      function updateScroll() {
+        var y = window.scrollY || window.pageYOffset || 0;
+        if (header) header.classList.toggle("is-scrolled", y > 24);
+        if (!reducedMotion) {
+          var range = Math.max(320, window.innerHeight * 0.72);
+          var p = Math.min(1, Math.max(0, y / range));
+          root.style.setProperty("--scroll-p", p.toFixed(4));
+        }
+        ticking = false;
+      }
+
+      window.addEventListener("scroll", function () {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateScroll);
+        }
+      }, { passive: true });
+      updateScroll();
+
+      var items = document.querySelectorAll(".reveal");
+      if (!items.length) return;
+      if (!("IntersectionObserver" in window)) {
+        items.forEach(function (el) { el.classList.add("is-visible"); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -20px 0px" });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 
   <script>
     (function () {
@@ -659,9 +1133,19 @@
       }
 
       codeEl.textContent = code;
-      codeDisplayEl.textContent = code.length === 8
-        ? (code.slice(0, 4) + " " + code.slice(4))
-        : code;
+      codeDisplayEl.textContent = "";
+      code.split("").forEach(function (ch, i) {
+        if (code.length === 8 && i === 4) {
+          var sp = document.createElement("span");
+          sp.className = "sp";
+          codeDisplayEl.appendChild(sp);
+        }
+        var span = document.createElement("span");
+        span.className = "ch";
+        span.style.setProperty("--i", i);
+        span.textContent = ch;
+        codeDisplayEl.appendChild(span);
+      });
       refreshLinks();
 
       Promise.race([
