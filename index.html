@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#07080a" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <title>ClassSync · Join your class</title>
 <meta name="description" content="Open this invite in ClassSync to join your class space — routine, photos, notes and lab reports together.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0d10'/%3E%3Cpath d='M32 14 10 25l22 11 20-10v11h4V25L32 14z' fill='%23f5f5f7'/%3E%3Cpath d='M20 33.5V44c0 4 5.4 7 12 7s12-3 12-7V33.5L32 39.5 20 33.5z' fill='%23f5f5f7'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000'/%3E%3Cpath d='M32 14 10 25l22 11 20-10v11h4V25L32 14z' fill='%23ffffff'/%3E%3Cpath d='M20 33.5V44c0 4 5.4 7 12 7s12-3 12-7V33.5L32 39.5 20 33.5z' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="og.png">
 <meta property="og:title" content="Join your class · ClassSync">
 <meta property="og:description" content="Open the invite in ClassSync, or download the latest Android APK if it is not installed yet.">
@@ -19,945 +19,345 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     color-scheme: dark light;
-    --bg: #07080a;
-    --bg-elev: rgba(16, 18, 22, 0.72);
-    --surface: rgba(20, 22, 28, 0.68);
-    --surface-solid: #111318;
-    --surface-2: rgba(255, 255, 255, 0.045);
-    --surface-3: rgba(255, 255, 255, 0.08);
-    --border: rgba(255, 255, 255, 0.09);
-    --border-strong: rgba(255, 255, 255, 0.16);
-    --text: #f4f4f6;
-    --text-soft: #c7c9d1;
-    --muted: #8b8f9c;
-    --subtle: #5c606d;
-    --primary-bg: #f5f5f7;
-    --primary-fg: #090a0d;
-    --live: #34d399;
-    --live-soft: rgba(52, 211, 153, 0.13);
-    --live-border: rgba(52, 211, 153, 0.28);
-    --accent-a: rgba(99, 102, 241, 0.19);
-    --accent-b: rgba(52, 211, 153, 0.10);
-    --accent-c: rgba(56, 189, 248, 0.09);
-    --shadow-lg: 0 32px 90px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-    --shadow-sm: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-    --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --bg: #000000;
+    --surface: #0d0d0f;
+    --surface-pressed: #1c1c1e;
+    --line: #242426;
+    --line-strong: #3a3a3c;
+    --text: #ffffff;
+    --text-muted: #8e8e93;
+    --text-dim: #636366;
+    --primary-bg: #ffffff;
+    --primary-fg: #000000;
+    --primary-pressed: #e5e5ea;
+    --ok: #30d158;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 
   @media (prefers-color-scheme: light) {
     :root {
-      --bg: #f5f4f0;
-      --bg-elev: rgba(255, 255, 255, 0.78);
-      --surface: rgba(255, 255, 255, 0.76);
-      --surface-solid: #ffffff;
-      --surface-2: rgba(15, 17, 23, 0.038);
-      --surface-3: rgba(15, 17, 23, 0.068);
-      --border: rgba(15, 17, 23, 0.09);
-      --border-strong: rgba(15, 17, 23, 0.17);
-      --text: #0f1117;
-      --text-soft: #2e323d;
-      --muted: #5e6370;
-      --subtle: #8b909c;
-      --primary-bg: #0f1117;
-      --primary-fg: #f8f8fa;
-      --live: #059669;
-      --live-soft: rgba(5, 150, 105, 0.10);
-      --live-border: rgba(5, 150, 105, 0.25);
-      --accent-a: rgba(99, 102, 241, 0.11);
-      --accent-b: rgba(16, 185, 129, 0.09);
-      --accent-c: rgba(14, 165, 233, 0.08);
-      --shadow-lg: 0 28px 72px rgba(15, 17, 23, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-      --shadow-sm: 0 10px 28px rgba(15, 17, 23, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      --bg: #ffffff;
+      --surface: #f7f7f9;
+      --surface-pressed: #efeff4;
+      --line: #e5e5ea;
+      --line-strong: #d1d1d6;
+      --text: #000000;
+      --text-muted: #6e6e73;
+      --text-dim: #8e8e93;
+      --primary-bg: #000000;
+      --primary-fg: #ffffff;
+      --primary-pressed: #2c2c2e;
+      --ok: #248a3d;
     }
   }
 
   * { box-sizing: border-box; }
 
   html {
-    scroll-behavior: smooth;
     background: var(--bg);
-  }
-
-  html, body {
-    margin: 0;
-    padding: 0;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
+    margin: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: var(--font-body);
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
   }
 
-  /* Ambient layered backdrop */
-  .atmosphere {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-  }
-
-  .orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: 0.9;
-  }
-
-  .orb-1 {
-    width: 620px;
-    height: 620px;
-    top: -180px;
-    right: -120px;
-    background: radial-gradient(circle, var(--accent-a), transparent 70%);
-  }
-
-  .orb-2 {
-    width: 520px;
-    height: 520px;
-    bottom: -140px;
-    left: -140px;
-    background: radial-gradient(circle, var(--accent-b), transparent 70%);
-  }
-
-  .orb-3 {
-    width: 420px;
-    height: 420px;
-    top: 38%;
-    left: 42%;
-    background: radial-gradient(circle, var(--accent-c), transparent 70%);
-  }
-
-  #ascii {
-    position: fixed;
-    inset: 0;
+  .wrap {
     width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.92;
-  }
-
-  /* Subtle tactile grain */
-  .grain {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.032;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  .page {
-    position: relative;
-    z-index: 2;
-  }
-
-  /* Floating minimal top nav */
-  .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    padding: 14px 20px 0;
-  }
-
-  .topbar-inner {
-    max-width: 1040px;
+    max-width: 440px;
+    min-height: 100svh;
     margin: 0 auto;
-    padding: 8px 10px 8px 12px;
-    border-radius: 999px;
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    box-shadow: var(--shadow-sm);
+    padding: 20px 20px 28px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header row: icon + name + version */
+  .header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    padding-top: 4px;
   }
 
-  .nav-brand {
+  .brand {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    text-decoration: none;
     color: var(--text);
+    text-decoration: none;
   }
 
-  .nav-mark {
-    width: 30px;
-    height: 30px;
+  .brand-mark {
+    width: 34px;
+    height: 34px;
     border-radius: 10px;
-    display: grid;
-    place-items: center;
     background: var(--primary-bg);
     color: var(--primary-fg);
+    display: grid;
+    place-items: center;
     flex-shrink: 0;
   }
 
-  .nav-name {
-    font-family: var(--font-display);
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+  .brand-name {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
   }
 
-  .nav-right {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .nav-version {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 10px;
-    border-radius: 999px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
+  .version {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 500;
-    color: var(--muted);
+    color: var(--text-muted);
     white-space: nowrap;
   }
 
-  .nav-version::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--live);
-  }
-
-  .nav-link {
-    padding: 6px 13px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-soft);
-    text-decoration: none;
-    transition: background-color 0.16s ease, color 0.16s ease;
-  }
-
-  .nav-link:hover {
-    background: var(--surface-3);
-    color: var(--text);
-  }
-
-  /* Hero section */
-  .hero {
-    min-height: calc(100dvh - 64px);
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 40px 20px 64px;
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    align-items: center;
-    gap: 48px;
-  }
-
-  .hero-left {
+  /* Primary mobile-first focal area */
+  .main {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    animation: rise-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    justify-content: center;
+    padding: 40px 0 36px;
   }
 
-  @keyframes rise-in {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 5px 12px 5px 7px;
-    border-radius: 999px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    font-size: 11.5px;
+  .kicker {
+    margin: 0 0 8px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 20px;
-  }
-
-  .badge-dot {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: var(--live-soft);
-    border: 1px solid var(--live-border);
-    display: grid;
-    place-items: center;
-  }
-
-  .badge-dot::after {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--live);
-    animation: pulse 2s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(0.75); opacity: 0.45; }
+    color: var(--text-muted);
   }
 
   h1 {
-    margin: 0 0 14px;
-    font-family: var(--font-display);
-    font-size: clamp(38px, 5.2vw, 58px);
+    margin: 0 0 10px;
+    font-size: 32px;
     font-weight: 700;
-    line-height: 1.03;
-    letter-spacing: -0.035em;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
     color: var(--text);
   }
 
   .subtitle {
     margin: 0;
-    max-width: 440px;
-    font-size: 16px;
-    line-height: 1.58;
-    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-muted);
+    max-width: 36ch;
   }
 
-  /* Tactile invite ticket card */
-  .invite-card {
-    margin-top: 28px;
-    width: 100%;
-    max-width: 440px;
-    padding: 18px;
-    border-radius: 24px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-lg);
-    backdrop-filter: blur(22px) saturate(150%);
-    -webkit-backdrop-filter: blur(22px) saturate(150%);
-  }
-
+  /* Invite code block */
   .code-section {
-    padding-bottom: 16px;
-    margin-bottom: 16px;
-    border-bottom: 1px dashed var(--border-strong);
+    margin-top: 28px;
   }
 
   .code-section[hidden] {
     display: none;
   }
 
-  .code-label {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--subtle);
-    margin-bottom: 10px;
+  .code-caption {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
   }
 
   .code-row {
-    padding: 8px 8px 8px 12px;
-    border-radius: 15px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
+    width: 100%;
+    min-height: 60px;
+    padding: 10px 10px 10px 18px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
     cursor: pointer;
-    transition: border-color 0.18s ease, background-color 0.18s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
   }
 
   .code-row:hover {
-    border-color: var(--border-strong);
-    background: var(--surface-3);
+    border-color: var(--line-strong);
   }
 
-  .code-slots {
-    display: flex;
-    gap: 4px;
-    user-select: all;
-    min-width: 0;
-    flex: 1;
+  .code-row:active {
+    background: var(--surface-pressed);
   }
 
-  .code-slot {
-    flex: 1;
-    max-width: 30px;
-    min-width: 0;
-    height: 38px;
-    display: grid;
-    place-items: center;
-    border-radius: 9px;
-    background: var(--surface-solid);
-    border: 1px solid var(--border);
+  .code-display {
     font-family: var(--font-mono);
-    font-size: clamp(14px, 3.6vw, 17px);
+    font-size: clamp(19px, 5.4vw, 23px);
     font-weight: 700;
+    letter-spacing: 0.14em;
     color: var(--text);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-    animation: slot-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: calc(var(--i, 0) * 40ms);
-  }
-
-  @keyframes slot-pop {
-    from { opacity: 0; transform: translateY(8px) scale(0.92); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .copy-btn {
     flex-shrink: 0;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    height: 38px;
-    padding: 0 13px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--surface-solid);
-    color: var(--text);
-    font: inherit;
-    font-size: 12.5px;
-    font-weight: 600;
+    gap: 6px;
     cursor: pointer;
-    transition: transform 0.12s ease, border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.12s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
   }
 
-  .copy-btn:active { transform: scale(0.96); }
+  .copy-btn:active {
+    transform: scale(0.96);
+  }
+
   .copy-btn.copied {
-    color: var(--live);
-    border-color: var(--live-border);
-    background: var(--live-soft);
+    color: var(--ok);
+    border-color: var(--ok);
   }
 
+  /* Thumb-zone actions */
   .actions {
-    display: grid;
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
     gap: 10px;
   }
 
   .btn {
+    width: 100%;
+    height: 52px;
+    padding: 0 20px;
+    border-radius: 999px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
-    width: 100%;
-    height: 50px;
-    padding: 0 20px;
-    border-radius: 999px;
+    gap: 8px;
     text-decoration: none;
-    font-size: 15px;
-    font-weight: 650;
+    font-size: 15.5px;
+    font-weight: 600;
     letter-spacing: -0.01em;
-    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.16s ease, border-color 0.16s ease;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
   }
 
-  .btn:active { transform: scale(0.985); }
+  .btn:active {
+    transform: scale(0.985);
+  }
+
+  .btn svg {
+    flex-shrink: 0;
+  }
 
   .btn-primary {
     background: var(--primary-bg);
     color: var(--primary-fg);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
   }
 
   .btn-primary:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+    background: var(--primary-pressed);
   }
 
   .btn-secondary {
-    background: var(--surface-2);
+    background: var(--surface);
     color: var(--text);
-    border: 1px solid var(--border-strong);
-    font-size: 14.5px;
-    font-weight: 600;
+    border: 1px solid var(--line);
   }
 
   .btn-secondary:hover {
-    background: var(--surface-3);
+    border-color: var(--line-strong);
+    background: var(--surface-pressed);
   }
 
   .status {
-    margin-top: 14px;
-    font-size: 12.5px;
+    margin: 14px 2px 0;
+    min-height: 18px;
+    font-size: 13px;
     line-height: 1.45;
-    color: var(--muted);
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
+    color: var(--text-muted);
+    text-align: center;
   }
 
-  .status:empty { display: none; }
-
-  .status::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--live);
-    flex-shrink: 0;
-    animation: pulse 1.8s ease-in-out infinite;
+  .status:empty {
+    display: none;
   }
 
-  /* Right column: stylized ClassSync phone preview */
-  .hero-visual {
-    position: relative;
+  /* Clean hairline-separated summary list (Settings style) */
+  .features {
+    margin-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+
+  .feature-row {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
-  }
-
-  .phone-frame {
-    position: relative;
-    width: 100%;
-    max-width: 320px;
-    padding: 12px;
-    border-radius: 40px;
-    background: var(--surface-solid);
-    border: 1px solid var(--border-strong);
-    box-shadow: var(--shadow-lg);
-    transform: rotate(1.6deg);
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .phone-frame:hover {
-    transform: rotate(0deg) translateY(-4px);
-  }
-
-  .phone-notch {
-    width: 78px;
-    height: 20px;
-    border-radius: 999px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    margin: 2px auto 12px;
-  }
-
-  .phone-screen {
-    border-radius: 28px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    padding: 14px;
-    display: grid;
-    gap: 10px;
-  }
-
-  .mock-top {
-    display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
   }
 
-  .mock-day {
-    font-family: var(--font-display);
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-
-  .mock-live-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: var(--live-soft);
-    border: 1px solid var(--live-border);
-    color: var(--live);
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-  }
-
-  .mock-live-pill::before {
-    content: "";
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--live);
-  }
-
-  .mock-hero-card {
-    padding: 14px;
-    border-radius: 18px;
-    background: var(--surface-2);
-    border: 1px solid var(--border-strong);
-  }
-
-  .mock-kicker {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .mock-class {
-    margin: 4px 0 2px;
-    font-family: var(--font-display);
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-
-  .mock-meta {
-    font-size: 11.5px;
-    color: var(--muted);
-  }
-
-  .mock-progress {
-    margin-top: 12px;
-    height: 5px;
-    border-radius: 999px;
-    background: var(--surface-3);
-    overflow: hidden;
-  }
-
-  .mock-progress > span {
-    display: block;
-    width: 62%;
-    height: 100%;
-    border-radius: inherit;
-    background: var(--primary-bg);
-    animation: breathe 4s ease-in-out infinite;
-  }
-
-  @keyframes breathe {
-    0%, 100% { width: 58%; }
-    50% { width: 68%; }
-  }
-
-  .mock-gallery {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-  }
-
-  .mock-shot {
-    aspect-ratio: 1;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .mock-shot-1 {
-    background: linear-gradient(145deg, #1b2234, #0f131d);
-  }
-  .mock-shot-2 {
-    background: linear-gradient(145deg, #142a26, #0d1615);
-  }
-  .mock-shot-3 {
-    background: linear-gradient(145deg, #271e35, #13101a);
-  }
-
-  @media (prefers-color-scheme: light) {
-    .mock-shot-1 { background: linear-gradient(145deg, #dce5f8, #eef2fb); }
-    .mock-shot-2 { background: linear-gradient(145deg, #d7f2e8, #eefaf5); }
-    .mock-shot-3 { background: linear-gradient(145deg, #e8dff7, #f5f1fc); }
-  }
-
-  .mock-shot::after {
-    content: "";
-    position: absolute;
-    left: 10px;
-    right: 10px;
-    top: 14px;
-    height: 2px;
-    border-radius: 2px;
-    background: rgba(255, 255, 255, 0.28);
-    box-shadow: 0 8px 0 rgba(255, 255, 255, 0.16), 0 16px 0 rgba(255, 255, 255, 0.12);
-  }
-
-  @media (prefers-color-scheme: light) {
-    .mock-shot::after {
-      background: rgba(15, 17, 23, 0.22);
-      box-shadow: 0 8px 0 rgba(15, 17, 23, 0.12), 0 16px 0 rgba(15, 17, 23, 0.08);
-    }
-  }
-
-  .mock-note {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 14px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-  }
-
-  .mock-note-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    display: grid;
-    place-items: center;
-    background: var(--surface-3);
-    color: var(--text);
-    flex-shrink: 0;
-  }
-
-  .mock-note-text {
-    font-size: 11.5px;
-    line-height: 1.3;
-    color: var(--text-soft);
-  }
-
-  .mock-note-text strong {
-    display: block;
+  .feature-title {
+    font-size: 14px;
     font-weight: 600;
     color: var(--text);
-  }
-
-  .mock-dock {
-    margin-top: 2px;
-    display: flex;
-    justify-content: space-around;
-    padding: 8px;
-    border-radius: 999px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    color: var(--muted);
-  }
-
-  .mock-dock .is-on {
-    color: var(--text);
-  }
-
-  /* Floating satellite pills */
-  .float-pill {
-    position: absolute;
-    padding: 8px 12px;
-    border-radius: 999px;
-    background: var(--bg-elev);
-    border: 1px solid var(--border-strong);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    box-shadow: var(--shadow-sm);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text);
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
     white-space: nowrap;
   }
 
-  .float-pill-top {
-    top: 26px;
-    left: -18px;
-    animation: drift 6s ease-in-out infinite;
-  }
-
-  .float-pill-bottom {
-    bottom: 42px;
-    right: -18px;
-    animation: drift 6.5s ease-in-out infinite reverse;
-  }
-
-  @keyframes drift {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-7px); }
-  }
-
-  /* Content sections */
-  .section {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 56px 20px;
-  }
-
-  .section-head {
-    max-width: 560px;
-    margin-bottom: 32px;
-  }
-
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--subtle);
-    margin: 0 0 10px;
-  }
-
-  .section-title {
-    margin: 0 0 10px;
-    font-family: var(--font-display);
-    font-size: clamp(28px, 3.6vw, 40px);
-    font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-  }
-
-  .section-copy {
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--muted);
-  }
-
-  /* Steps strip */
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-  }
-
-  .step {
-    padding: 20px;
-    border-radius: 20px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-  }
-
-  .step-num {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--live);
-    margin-bottom: 12px;
-  }
-
-  .step-title {
-    margin: 0 0 6px;
-    font-family: var(--font-display);
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-
-  .step-desc {
-    margin: 0;
+  .feature-desc {
     font-size: 13.5px;
-    line-height: 1.55;
-    color: var(--muted);
-  }
-
-  /* Asymmetric bento grid */
-  .bento {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 14px;
-  }
-
-  .tile {
-    padding: 24px;
-    border-radius: 24px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    backdrop-filter: blur(16px) saturate(135%);
-    -webkit-backdrop-filter: blur(16px) saturate(135%);
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
-  }
-
-  .tile:hover {
-    transform: translateY(-3px);
-    border-color: var(--border-strong);
-  }
-
-  .tile-wide { grid-column: span 7; }
-  .tile-narrow { grid-column: span 5; }
-  .tile-third { grid-column: span 4; }
-
-  .tile-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
-    display: grid;
-    place-items: center;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    color: var(--text);
-    margin-bottom: 16px;
-  }
-
-  .tile-title {
-    margin: 0 0 7px;
-    font-family: var(--font-display);
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-
-  .tile-desc {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.58;
-    color: var(--muted);
-  }
-
-  .tile-meta-row {
-    margin-top: 18px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .chip {
-    padding: 5px 10px;
-    border-radius: 999px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    font-size: 11.5px;
-    font-weight: 500;
-    color: var(--text-soft);
+    line-height: 1.4;
+    color: var(--text-muted);
+    text-align: right;
   }
 
   /* Footer */
   .footer {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 28px 20px 64px;
-    border-top: 1px solid var(--border);
+    margin-top: 20px;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    font-size: 13px;
-    color: var(--muted);
+    font-size: 12.5px;
+    color: var(--text-dim);
   }
 
   .footer a {
-    color: var(--text-soft);
+    color: var(--text-muted);
     text-decoration: none;
-    border-bottom: 1px solid var(--border-strong);
-    padding-bottom: 1px;
   }
 
-  .footer a:hover { color: var(--text); }
+  .footer a:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 
   .sr-only {
     position: absolute;
@@ -978,487 +378,127 @@
     outline-offset: 3px;
   }
 
-  /* Scroll-triggered reveal */
-  html.js .reveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition:
-      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: var(--d, 0ms);
+  @media (min-width: 640px) {
+    .wrap {
+      padding: 36px 24px 36px;
+    }
+
+    h1 {
+      font-size: 36px;
+    }
+
+    .main {
+      padding: 56px 0 48px;
+    }
   }
 
-  html.js .reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Responsive */
-  @media (max-width: 860px) {
-    .hero {
-      grid-template-columns: 1fr;
-      gap: 40px;
-      padding-top: 28px;
-      min-height: auto;
+  @media (max-width: 360px) {
+    .wrap {
+      padding: 16px 16px 24px;
     }
 
-    .hero-left {
-      align-items: center;
-      text-align: center;
+    h1 {
+      font-size: 28px;
     }
 
-    .subtitle {
-      max-width: 400px;
+    .feature-row {
+      flex-direction: column;
+      gap: 2px;
     }
 
-    .invite-card {
+    .feature-desc {
       text-align: left;
     }
-
-    .phone-frame {
-      transform: none;
-      max-width: 300px;
-    }
-
-    .float-pill-top { left: -6px; }
-    .float-pill-bottom { right: -6px; }
-
-    .steps { grid-template-columns: 1fr; }
-    .tile-wide, .tile-narrow, .tile-third { grid-column: span 12; }
-  }
-
-  @media (max-width: 440px) {
-    .topbar { padding: 10px 12px 0; }
-    .nav-version { display: none; }
-    .hero { padding: 24px 16px 48px; }
-    .invite-card { padding: 14px; border-radius: 22px; }
-    .code-row { padding: 6px; gap: 6px; }
-    .code-slot { height: 34px; border-radius: 7px; }
-    .copy-btn { height: 34px; padding: 0 10px; font-size: 12px; }
-    .float-pill { display: none; }
-    .section { padding: 40px 16px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    html.js .reveal { opacity: 1; transform: none; transition: none; }
-    .hero-left, .hero-visual, .code-slot, .badge-dot::after, .status::before,
-    .mock-progress > span, .float-pill { animation: none !important; }
-    .tile, .phone-frame, .btn { transition: none; }
+    .btn, .copy-btn, .code-row {
+      transition: none;
+    }
   }
 </style>
 </head>
 <body>
-  <div class="atmosphere" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
-  <canvas id="ascii" aria-hidden="true"></canvas>
-  <div class="grain" aria-hidden="true"></div>
-
-  <div class="page">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <a class="nav-brand" href="#top" aria-label="ClassSync home">
-          <span class="nav-mark" aria-hidden="true">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 4 2.5 9 12 14l9.5-5L12 4z"></path>
-              <path d="M6.5 11.3V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.7L12 14l-5.5-2.7z"></path>
-              <path d="M21.5 9v5"></path>
-            </svg>
-          </span>
-          <span class="nav-name">ClassSync</span>
-        </a>
-        <div class="nav-right">
-          <span class="nav-version" id="navVersion">Android APK</span>
-          <a class="nav-link" href="#about">Features</a>
-        </div>
-      </div>
+  <div class="wrap">
+    <header class="header">
+      <a class="brand" href="./" aria-label="ClassSync">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4 2.5 9 12 14l9.5-5L12 4z"></path>
+            <path d="M6.5 11.3V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.7L12 14l-5.5-2.7z"></path>
+            <path d="M21.5 9v5"></path>
+          </svg>
+        </span>
+        <span class="brand-name">ClassSync</span>
+      </a>
+      <span class="version" id="navVersion">Android</span>
     </header>
 
-    <main id="top">
-      <section class="hero">
-        <div class="hero-left">
-          <div class="badge">
-            <span class="badge-dot" aria-hidden="true"></span>
-            <span id="brandTag">Class Invite</span>
-          </div>
+    <main class="main">
+      <p class="kicker" id="brandTag">Invite</p>
+      <h1 id="title">Join your class</h1>
+      <p class="subtitle" id="subtitle">Open this link in ClassSync to join your group's routine, photos, notes, and lab reports.</p>
 
-          <h1 id="title">Join your class.</h1>
-          <p class="subtitle" id="subtitle">One quiet Android space for your weekly routine, auto-tagged whiteboard photos, lecture notes, and lab reports.</p>
-
-          <div class="invite-card">
-            <div class="code-section" id="codeSection">
-              <div class="code-label">
-                <span>Invite code</span>
-                <span>Tap to copy</span>
-              </div>
-              <div class="code-row" id="codeRow" tabindex="0" role="button" aria-label="Copy invite code">
-                <span class="sr-only" id="code">—</span>
-                <span class="code-slots" id="codeSlots" aria-hidden="true"></span>
-                <button class="copy-btn" id="copy" type="button" aria-label="Copy invite code">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                  </svg>
-                  <span id="copyLabel">Copy</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="actions" id="actions">
-              <a class="btn btn-primary" href="#" id="open">
-                <span id="openLabel">Open ClassSync</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 17 17 7"></path>
-                  <path d="M8 7h9v9"></path>
-                </svg>
-              </a>
-              <a class="btn btn-secondary" href="https://github.com/Officialpotatoxsudo/classsync-releases/releases/latest" id="install">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 4v11"></path>
-                  <path d="m7 10 5 5 5-5"></path>
-                  <path d="M5 20h14"></path>
-                </svg>
-                <span id="installLabel">Download APK</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="status" id="status"></div>
-        </div>
-
-        <div class="hero-visual" aria-hidden="true">
-          <div class="float-pill float-pill-top">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--live)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 6 9 17l-5-5"></path>
+      <section class="code-section" id="codeSection" aria-label="Invite code">
+        <p class="code-caption">Invite code</p>
+        <div class="code-row" id="codeRow" tabindex="0" role="button" aria-label="Copy invite code">
+          <span class="sr-only" id="code">—</span>
+          <span class="code-display" id="codeDisplay" aria-hidden="true">—</span>
+          <button class="copy-btn" id="copy" type="button" aria-label="Copy invite code">
+            <svg id="copyIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
             </svg>
-            Auto-tagged to class
-          </div>
-
-          <div class="phone-frame">
-            <div class="phone-notch"></div>
-            <div class="phone-screen">
-              <div class="mock-top">
-                <span class="mock-day">Today</span>
-                <span class="mock-live-pill">LIVE</span>
-              </div>
-
-              <div class="mock-hero-card">
-                <div class="mock-kicker">In session · Room 204</div>
-                <div class="mock-class">Physics</div>
-                <div class="mock-meta">Wave Optics · 18 min remaining</div>
-                <div class="mock-progress"><span></span></div>
-              </div>
-
-              <div class="mock-gallery">
-                <div class="mock-shot mock-shot-1"></div>
-                <div class="mock-shot mock-shot-2"></div>
-                <div class="mock-shot mock-shot-3"></div>
-              </div>
-
-              <div class="mock-note">
-                <span class="mock-note-icon">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M7 3h7l4 4v14H7z"></path>
-                    <path d="M14 3v4h4"></path>
-                  </svg>
-                </span>
-                <span class="mock-note-text">
-                  <strong>Lab report drafted</strong>
-                  3 photos attached · PDF ready
-                </span>
-              </div>
-
-              <div class="mock-dock">
-                <svg class="is-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18"></path></svg>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="1.5"></circle><path d="M3 17l6-6 4 4 3-3 5 5"></path></svg>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path></svg>
-              </div>
-            </div>
-          </div>
-
-          <div class="float-pill float-pill-bottom">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path>
-            </svg>
-            Offline-first sync
-          </div>
+            <span id="copyLabel">Copy</span>
+          </button>
         </div>
       </section>
 
-      <section class="section" aria-label="How to join">
-        <div class="steps reveal">
-          <div class="step">
-            <div class="step-num">01</div>
-            <h2 class="step-title">Install ClassSync</h2>
-            <p class="step-desc">Grab the latest signed Android APK above — quick sideload, zero bloat.</p>
-          </div>
-          <div class="step">
-            <div class="step-num">02</div>
-            <h2 class="step-title">Open your invite</h2>
-            <p class="step-desc">Tap Open ClassSync or paste the 8-character code inside the app.</p>
-          </div>
-          <div class="step">
-            <div class="step-num">03</div>
-            <h2 class="step-title">Stay in sync</h2>
-            <p class="step-desc">Share whiteboard photos, notes, deadlines, and lectures with your class.</p>
-          </div>
-        </div>
-      </section>
+      <div class="actions" id="actions">
+        <a class="btn btn-primary" href="#" id="open">
+          <span id="openLabel">Open ClassSync</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7"></path>
+            <path d="M8 7h9v9"></path>
+          </svg>
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/Officialpotatoxsudo/classsync-releases/releases/latest" id="install">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4v11"></path>
+            <path d="m7 10 5 5 5-5"></path>
+            <path d="M5 20h14"></path>
+          </svg>
+          <span id="installLabel">Download APK</span>
+        </a>
+      </div>
 
-      <section class="section" id="about" aria-label="About ClassSync">
-        <div class="section-head reveal">
-          <p class="eyebrow">Built for real classes</p>
-          <h2 class="section-title">Everything your semester scatters across five chat apps.</h2>
-          <p class="section-copy">Made for a student friend group in Nepal so nobody digs through noisy group chats for a single whiteboard photo, schedule change, or lab write-up.</p>
-        </div>
-
-        <div class="bento">
-          <article class="tile tile-wide reveal" style="--d: 40ms">
-            <span class="tile-icon" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="5" width="18" height="16" rx="2"></rect>
-                <path d="M3 10h18"></path>
-                <path d="M8 3v4"></path>
-                <path d="M16 3v4"></path>
-              </svg>
-            </span>
-            <h3 class="tile-title">Weekly routine &amp; live home widget</h3>
-            <p class="tile-desc">Your section timetable ships ready to use with live class progress, teacher short codes, and a home-screen countdown widget that stays fresh all day.</p>
-            <div class="tile-meta-row">
-              <span class="chip">Live session bar</span>
-              <span class="chip">Home widget</span>
-              <span class="chip">Quick Snap shortcut</span>
-            </div>
-          </article>
-
-          <article class="tile tile-narrow reveal" style="--d: 90ms">
-            <span class="tile-icon" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                <circle cx="9" cy="10" r="1.6"></circle>
-                <path d="M3 17l6-6 4 4 3-3 5 5"></path>
-              </svg>
-            </span>
-            <h3 class="tile-title">Auto-tagged shared gallery</h3>
-            <p class="tile-desc">Snap whiteboard photos during class and they file automatically under the active subject, cached locally for offline viewing.</p>
-          </article>
-
-          <article class="tile tile-third reveal" style="--d: 140ms">
-            <span class="tile-icon" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 3h7l4 4v14H7z"></path>
-                <path d="M14 3v4h4"></path>
-                <path d="M10 13h5"></path>
-                <path d="M10 17h5"></path>
-              </svg>
-            </span>
-            <h3 class="tile-title">Lab reports &amp; PDF export</h3>
-            <p class="tile-desc">Draft sections from your notes and captions, attach class photos, and export crisp PDFs right on device.</p>
-          </article>
-
-          <article class="tile tile-third reveal" style="--d: 180ms">
-            <span class="tile-icon" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"></path>
-                <path d="M19 10v1a7 7 0 0 1-14 0v-1"></path>
-                <path d="M12 18v4"></path>
-              </svg>
-            </span>
-            <h3 class="tile-title">Lectures &amp; AI chat</h3>
-            <p class="tile-desc">Record classes in the background, pull structured study notes, and ask questions over your group library.</p>
-          </article>
-
-          <article class="tile tile-third reveal" style="--d: 220ms">
-            <span class="tile-icon" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3.5 6l1.5 1.5L8 4.5"></path>
-                <path d="M10 6h10"></path>
-                <path d="M3.5 12l1.5 1.5L8 10.5"></path>
-                <path d="M10 12h10"></path>
-                <path d="M3.5 18l1.5 1.5L8 16.5"></path>
-                <path d="M10 18h10"></path>
-              </svg>
-            </span>
-            <h3 class="tile-title">Assignments &amp; solo mode</h3>
-            <p class="tile-desc">Track deadlines by subject and start right away — even before your classmates join the group.</p>
-          </article>
-        </div>
-      </section>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
     </main>
+
+    <section class="features" aria-label="Included in ClassSync">
+      <div class="feature-row">
+        <span class="feature-title">Routine</span>
+        <span class="feature-desc">Weekly schedule and home widget</span>
+      </div>
+      <div class="feature-row">
+        <span class="feature-title">Gallery</span>
+        <span class="feature-desc">Auto-tagged photos, offline cache</span>
+      </div>
+      <div class="feature-row">
+        <span class="feature-title">Lab reports</span>
+        <span class="feature-desc">Draft with notes, export PDF</span>
+      </div>
+      <div class="feature-row">
+        <span class="feature-title">Lectures</span>
+        <span class="feature-desc">Audio capture and AI notes</span>
+      </div>
+    </section>
 
     <footer class="footer">
       <span id="releaseMeta">ClassSync · Android</span>
       <a href="https://github.com/Officialpotatoxsudo/classsync-releases/releases/latest">All releases</a>
     </footer>
   </div>
-
-  <script>
-    // Generative ASCII aurora + ripple backdrop matching ClassSync's AsciiBackdrop.
-    (function () {
-      var canvas = document.getElementById("ascii");
-      if (!canvas || !canvas.getContext) return;
-      var ctx = canvas.getContext("2d");
-      var RAMP = " .·:~=+*#%@";
-      var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var lightScheme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)");
-
-      var width = 0, height = 0, cols = 0, rows = 0, cellW = 14, cellH = 20, xOff = 0, yOff = 0;
-      var pan = 0, targetPan = 0;
-      var rafId = 0;
-      var startTime = performance.now();
-
-      function isLight() {
-        return !!(lightScheme && lightScheme.matches);
-      }
-
-      function resize() {
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = Math.max(1, Math.floor(width * dpr));
-        canvas.height = Math.max(1, Math.floor(height * dpr));
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        var fontSize = width < 480 ? 12 : 13;
-        ctx.font = "500 " + fontSize + "px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
-        ctx.textBaseline = "top";
-        var measured = ctx.measureText("@").width || 8;
-        cellW = Math.max(13, measured * 1.75);
-        cellH = Math.max(19, fontSize * 1.65);
-        cols = Math.max(1, Math.floor(width / cellW));
-        rows = Math.max(1, Math.floor(height / cellH));
-        xOff = (width - cols * cellW) * 0.5;
-        yOff = (height - rows * cellH) * 0.5;
-      }
-
-      function sample(col, row, t) {
-        var x = col + pan * 6;
-        var y = row;
-        var warpX = x + 2.0 * Math.sin(y * 0.21 + t * 0.5);
-        var warpY = y + 1.7 * Math.cos(x * 0.18 - t * 0.42);
-        var ribbonA = Math.sin(warpX * 0.19 + warpY * 0.11 - t * 0.72);
-        var ribbonB = Math.cos(warpX * 0.13 - warpY * 0.23 + t * 0.55);
-        var aurora = (ribbonA * 0.58 + ribbonB * 0.42 + 1) * 0.5;
-
-        var crestX = 0.65 * cols;
-        var crestY = 0.28 * rows;
-        var dx = col - crestX;
-        var dy = (row - crestY) * 1.38;
-        var dist = Math.hypot(dx, dy);
-        var ripple = (Math.cos(dist * 0.42 - t * 1.35) * 0.5 + 0.5) * Math.exp(-dist * 0.055);
-
-        var lane = (col * 37 + 13) % 19;
-        var glint = 0;
-        if (lane < 3) {
-          var phase = row * 0.44 + t * (1.2 + lane * 0.4) + col * 0.85;
-          glint = Math.pow(Math.sin(phase) * 0.5 + 0.5, 6) * 0.22;
-        }
-
-        var combined = Math.min(1, Math.max(0, aurora * 0.54 + ripple * 0.44 + glint));
-        var smooth = combined * combined * (3 - 2 * combined);
-
-        var nx = (col / cols - 0.36) / 0.36;
-        var ny = (row / rows - 0.48) / 0.34;
-        var readMask = 1 - 0.58 * Math.exp(-(nx * nx + ny * ny));
-
-        return Math.min(1, Math.max(0, smooth * readMask));
-      }
-
-      var heroVisible = true;
-
-      function render(now) {
-        if (!heroVisible) return;
-        var t = reducedMotion ? 1.8 : ((now - startTime) * 0.001) + 1.2;
-        pan += (targetPan - pan) * 0.05;
-
-        ctx.clearRect(0, 0, width, height);
-        var light = isLight();
-        var ink = light ? "15,17,23" : "244,244,246";
-        var minA = light ? 0.02 : 0.032;
-        var maxA = light ? 0.16 : 0.28;
-
-        for (var r = 0; r < rows; r++) {
-          var y = yOff + r * cellH;
-          for (var c = 0; c < cols; c++) {
-            var intensity = sample(c, r, t);
-            var idx = Math.round(intensity * (RAMP.length - 1));
-            if (idx <= 0) continue;
-            var alpha = minA + (maxA - minA) * intensity;
-            ctx.fillStyle = "rgba(" + ink + "," + alpha.toFixed(3) + ")";
-            ctx.fillText(RAMP.charAt(idx), xOff + c * cellW, y);
-          }
-        }
-
-        if (!reducedMotion && !document.hidden) {
-          rafId = requestAnimationFrame(render);
-        }
-      }
-
-      function start() {
-        cancelAnimationFrame(rafId);
-        render(performance.now());
-      }
-
-      window.addEventListener("resize", function () {
-        resize();
-        if (reducedMotion) render(performance.now());
-      });
-
-      window.addEventListener("pointermove", function (e) {
-        if (width > 0) targetPan = (e.clientX / width - 0.5) * 1.4;
-      }, { passive: true });
-
-      document.addEventListener("visibilitychange", function () {
-        if (!document.hidden && !reducedMotion) start();
-      });
-
-      if (lightScheme && lightScheme.addEventListener) {
-        lightScheme.addEventListener("change", function () {
-          if (reducedMotion) render(performance.now());
-        });
-      }
-
-      if ("IntersectionObserver" in window) {
-        var heroEl = document.querySelector(".hero");
-        if (heroEl) {
-          new IntersectionObserver(function (entries) {
-            heroVisible = entries[0].isIntersecting;
-            if (heroVisible) start();
-            else cancelAnimationFrame(rafId);
-          }, { threshold: 0.02 }).observe(heroEl);
-        }
-      }
-
-      resize();
-      start();
-    })();
-  </script>
-
-  <script>
-    // Smooth scroll fade-in reveal.
-    (function () {
-      document.documentElement.classList.add("js");
-      var items = document.querySelectorAll(".reveal");
-      if (!items.length) return;
-      if (!("IntersectionObserver" in window)) {
-        items.forEach(function (el) { el.classList.add("is-visible"); });
-        return;
-      }
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
-      items.forEach(function (el) { io.observe(el); });
-    })();
-  </script>
 
   <script>
     (function () {
@@ -1473,16 +513,21 @@
       var codeSectionEl = document.getElementById("codeSection");
       var codeRowEl = document.getElementById("codeRow");
       var codeEl = document.getElementById("code");
+      var codeDisplayEl = document.getElementById("codeDisplay");
       var actionsEl = document.getElementById("actions");
       var openEl = document.getElementById("open");
       var installEl = document.getElementById("install");
       var installLabelEl = document.getElementById("installLabel");
       var copyEl = document.getElementById("copy");
+      var copyIconEl = document.getElementById("copyIcon");
       var copyLabelEl = document.getElementById("copyLabel");
       var statusEl = document.getElementById("status");
       var titleEl = document.getElementById("title");
       var subtitleEl = document.getElementById("subtitle");
       var releaseMetaEl = document.getElementById("releaseMeta");
+
+      var COPY_ICON_SVG = '<rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>';
+      var CHECK_ICON_SVG = '<path d="M20 6 9 17l-5-5"></path>';
 
       var RELEASES_REPO = "Officialpotatoxsudo/classsync-releases";
       var releasePageUrl = "https://github.com/" + RELEASES_REPO + "/releases/latest";
@@ -1512,10 +557,10 @@
           installLabelEl.textContent = "Download APK" + (tag ? " · " + tag : "");
         }
         if (navVersionEl && tag) {
-          navVersionEl.textContent = "Latest " + tag;
+          navVersionEl.textContent = tag;
         }
         if (releaseMetaEl && tag) {
-          releaseMetaEl.textContent = "ClassSync · Android · Latest " + tag;
+          releaseMetaEl.textContent = "ClassSync · Android · " + tag;
         }
       }
 
@@ -1585,7 +630,7 @@
           window.location.href = buildIntentUrl(installUrl);
           fallbackTimer = setTimeout(function () {
             if (!left) {
-              statusEl.textContent = "App not detected — opening APK download…";
+              statusEl.textContent = "App not found — opening APK download.";
               window.location.href = installUrl;
             }
           }, 1500);
@@ -1601,30 +646,22 @@
       });
 
       if (!code) {
-        brandTagEl.textContent = "Android";
-        titleEl.textContent = "Your class, in one quiet place.";
-        subtitleEl.textContent = "Shared weekly routine, auto-tagged whiteboard photos, lecture notes, and PDF lab reports — built for students.";
+        brandTagEl.textContent = "Android app";
+        titleEl.textContent = "ClassSync";
+        subtitleEl.textContent = "Weekly routine, shared photos, notes, and lab reports for your class.";
         codeSectionEl.hidden = true;
         actionsEl.insertBefore(installEl, openEl);
         installEl.className = "btn btn-primary";
         openEl.className = "btn btn-secondary";
-        statusEl.textContent = "Android · Download the latest APK or open the app.";
         refreshLinks();
         fetchLatestApk().then(refreshLinks);
         return;
       }
 
       codeEl.textContent = code;
-      var slotsEl = document.getElementById("codeSlots");
-      if (slotsEl) {
-        code.split("").forEach(function (ch, i) {
-          var slot = document.createElement("span");
-          slot.className = "code-slot";
-          slot.style.setProperty("--i", i);
-          slot.textContent = ch;
-          slotsEl.appendChild(slot);
-        });
-      }
+      codeDisplayEl.textContent = code.length === 8
+        ? (code.slice(0, 4) + " " + code.slice(4))
+        : code;
       refreshLinks();
 
       Promise.race([
@@ -1633,7 +670,7 @@
       ]).then(function () {
         refreshLinks();
         if (!isAndroid) {
-          statusEl.textContent = "Android only · Open this link on your phone to join.";
+          statusEl.textContent = "Open this link on an Android phone to join.";
           return;
         }
         statusEl.textContent = "Checking for ClassSync…";
@@ -1643,7 +680,7 @@
             sessionStorage.setItem(key, "1");
             launchAppOrRedirectToInstall();
           } else {
-            statusEl.textContent = "Tap Open ClassSync above, or download the APK below.";
+            statusEl.textContent = "Tap Open ClassSync above, or download the APK.";
           }
         } catch (_) {
           launchAppOrRedirectToInstall();
@@ -1655,10 +692,12 @@
         var finish = function () {
           copyEl.classList.add("copied");
           copyLabelEl.textContent = "Copied";
+          if (copyIconEl) copyIconEl.innerHTML = CHECK_ICON_SVG;
           clearTimeout(copyResetTimer);
           copyResetTimer = setTimeout(function () {
             copyEl.classList.remove("copied");
             copyLabelEl.textContent = "Copy";
+            if (copyIconEl) copyIconEl.innerHTML = COPY_ICON_SVG;
           }, 1600);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
